@@ -28,6 +28,18 @@ function updateHeaderHeight() {
 updateHeaderHeight();
 new ResizeObserver(updateHeaderHeight).observe(header);
 
+// Let the browser scroll to the anchor before cleaning the homepage URL.
+function cleanHomeUrl() {
+    const { pathname, search, href } = window.location;
+    const home = pathname.replace(/\/index\.html$/, "/") + search;
+    if (href.includes("#") || pathname.endsWith("/index.html")) {
+        history.replaceState(history.state, "", home);
+    }
+}
+
+window.addEventListener("hashchange", cleanHomeUrl);
+window.addEventListener("load", () => requestAnimationFrame(cleanHomeUrl));
+
 // Mobile navigation
 const menuButton = $("#menu");
 const navigation = $("#nav");
