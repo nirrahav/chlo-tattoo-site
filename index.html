@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>chlo tattoo</title>
+
+    <meta
+        name="description"
+        content="Chlo Tattoo - קעקועים נבחרים, הצצות לסקיצות וקביעת תורים"
+    >
+
+    <link rel="stylesheet" href="styles.css?v=flash-3">
+</head>
+
+<body class="home">
+
+    <!-- Navigation -->
+    <header>
+
+        <a class="logo" href="#" dir="ltr">
+            Chlo ✧
+        </a>
+
+        <nav id="nav">
+            <a href="#work">קעקועים נבחרים</a>
+            <a href="#healed" hidden>קעקועים שהחלימו</a>
+            <a href="#flash">הצצה לסקיצות</a>
+            <a href="faq.html">שאלות ותשובות</a>
+            <details id="forms">
+                <summary>טפסים</summary>
+                <div class="form-links">
+                    <a href="consent.html">הסכמה מדעת</a>
+                    <a href="health.html">הצהרת בריאות</a>
+                </div>
+            </details>
+        </nav>
+
+        <a class="pill" href="booking.html">
+            לקביעת תור ↙
+        </a>
+
+        <button
+            id="menu"
+            aria-label="תפריט ראשי" aria-controls="nav"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- Cover section -->
+        <section class="cover">
+
+            <div class="intro">
+
+                <span class="small">
+                    TATTOO ARTIST ✦ TEL AVIV
+                </span>
+
+                <h1>
+                    Chlo
+                    <i>Tattoo</i>
+                </h1>
+
+                <div class="about">
+                    <p>היי, אני קלואי, מקעקעת בתל אביב. אני אוהבת לשמוע מה גרם לכם לבחור דווקא בפרח הזה, במילה הזאת או בציור ששמרתם כבר שנים.</p>
+                    <p>גם אם יש לכם רק כיוון, אפשר להתחיל משם. נחשוב יחד על הגודל, על המיקום ועל הדרך שבה הקווים יישבו על הגוף שלכם.</p>
+                </div>
+
+                <a class="pill" href="booking.html">
+                    לקביעת תור ↙
+                </a>
+
+            </div>
+
+            <div
+                class="cover-image cover-left"
+                role="img"
+                aria-label="קעקוע פרחים ועלים על הכתף והגב העליון"
+            >
+                <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+                    <defs>
+                        <!-- Fade neutral highlights into the cover background while retaining warm skin tones. -->
+                        <filter id="cover-backdrop" color-interpolation-filters="sRGB">
+                            <feColorMatrix type="matrix" values="
+                                1 0 0 0 0
+                                0 1 0 0 0
+                                0 0 1 0 0
+                                2 0 -7 0 4.3"/>
+                        </filter>
+                        <filter id="arm-backdrop" color-interpolation-filters="sRGB">
+                            <feColorMatrix type="matrix" values="
+                                1 0 0 0 0
+                                0 1 0 0 0
+                                0 0 1 0 0
+                                4 0 -9 0 3.95"/>
+                        </filter>
+                    </defs>
+                </svg>
+                <span class="tag"></span>
+            </div>
+            <div class="cover-image cover-right" role="img" aria-label="קעקוע פרח ועלי כותרת על הזרוע">
+                <span class="tag"></span>
+            </div>
+
+        </section>
+
+        <!-- Selected tattoos -->
+        <section class="block" id="work">
+
+            <div class="row">
+
+                <h2>קעקועים נבחרים</h2>
+
+                <a
+                    class="instagram-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    לעוד עבודות באינסטגרם ↗
+                </a>
+
+            </div>
+
+
+            <div class="work-galleries">
+                <div class="work-gallery" id="color-gallery" role="group" aria-labelledby="color-gallery-title">
+                    <h3 id="color-gallery-title">צבעוני</h3>
+                    <div class="work-track"></div>
+                    <a class="instagram-link gallery-empty" href="https://www.instagram.com/chlo.tattoo/" target="_blank" rel="noopener noreferrer" hidden>לעבודות נוספות באינסטגרם ↗</a>
+                    <div class="gallery-controls" hidden>
+                        <button aria-label="לתמונה הקודמת">→</button>
+                        <span aria-live="polite" aria-atomic="true"></span>
+                        <button aria-label="לתמונה הבאה">←</button>
+                    </div>
+                </div>
+                <div class="work-gallery" id="tattoo-gallery" role="group" aria-labelledby="tattoo-gallery-title">
+                    <h3 id="tattoo-gallery-title">שחור לבן</h3>
+                    <div class="work-track"></div>
+                    <a class="instagram-link gallery-empty" href="https://www.instagram.com/chlo.tattoo/" target="_blank" rel="noopener noreferrer" hidden>לעבודות נוספות באינסטגרם ↗</a>
+                    <div class="gallery-controls" hidden>
+                        <button aria-label="לתמונה הקודמת">→</button>
+                        <span aria-live="polite" aria-atomic="true"></span>
+                        <button aria-label="לתמונה הבאה">←</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="block" id="healed" hidden>
+            <h2>קעקועים שהחלימו</h2>
+            <p>גררו ימינה כדי לראות את הקעקוע אחרי ההחלמה, ושמאלה כדי לראות אותו מיד אחרי הביצוע.</p>
+            <div id="healed-gallery"></div>
+            <template id="comparison">
+                <div class="compare-card" hidden>
+                    <div class="compare-frame" dir="ltr">
+                        <img class="fresh-photo" alt="" draggable="false">
+                        <img class="healed-photo" alt="" draggable="false">
+                        <span class="compare-line" aria-hidden="true"></span>
+                        <input class="reveal" type="range" min="0" max="100" value="50" aria-label="חשיפת הקעקוע אחרי ההחלמה">
+                    </div>
+                    <div class="compare-labels">
+                        <button class="show-healed">אחרי ההחלמה</button>
+                        <button class="show-fresh">מיד אחרי הביצוע</button>
+                    </div>
+                </div>
+            </template>
+        </section>
+
+        <section class="block" id="flash">
+            <h2>הצצה לסקיצות</h2>
+            <p>כאן רואים רק פרט קטן מכל סקיצה. משהו תפס לכם את העין? לחצו על הסקיצה כדי להעתיק הודעה מוכנה, ואז הדביקו אותה בשיחה איתי באינסטגרם ושלחו.</p>
+            <div class="grid" id="flash-gallery"></div>
+            <dialog id="share-sketch" aria-labelledby="sketch-name">
+                <div class="row">
+                    <strong id="sketch-name"></strong>
+                    <button type="button" aria-label="סגירה">×</button>
+                </div>
+                <img alt="" width="160" height="160">
+                <textarea id="sketch-message" aria-label="הודעה לקלואי" rows="5" readonly></textarea>
+                <div id="copy-status" role="status"></div>
+                <button type="button" id="copy-sketch">העתקת ההודעה</button>
+                <a class="pill" href="https://ig.me/m/chlo.tattoo" target="_blank" rel="noopener noreferrer">לשיחה באינסטגרם ↗</a>
+            </dialog>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <a class="logo" href="#">
+            Chlo ✧
+        </a>
+
+        <span>
+            © Chlo Tattoo
+        </span>
+
+        <a
+            class="instagram-link"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            @chlo.tattoo
+        </a>
+
+    </footer>
+
+    <!-- Image preview modal -->
+    <dialog id="zoom">
+
+        <div class="row">
+
+            <strong id="image-title"></strong>
+
+            <button
+                id="close-modal"
+                aria-label="סגירה"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <img
+            id="preview-image"
+            alt=""
+        >
+
+        <div class="gallery-controls" id="zoom-controls" hidden>
+                <button aria-label="לתמונה הקודמת">→</button>
+                <span aria-live="polite" aria-atomic="true"></span>
+                <button aria-label="לתמונה הבאה">←</button>
+            </div>
+
+        <a
+            class="pill"
+            id="modal-book"
+            href="booking.html"
+        >
+            לפנייה על רעיון דומה ↙
+        </a>
+
+    </dialog>
+
+    <!-- JavaScript files -->
+    <script src="gallery-files.js?v=7"></script>
+    <script src="config.js?v=flash-3"></script>
+    <script src="main.js?v=flash-3"></script>
+
+</body>
+
+</html>
