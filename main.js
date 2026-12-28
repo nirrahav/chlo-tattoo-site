@@ -202,7 +202,7 @@ function openImage(items, index) {
     previewImage.alt = name;
     imageTitle.textContent = name;
     updateControls(zoomControls, items, index);
-    $("#modal-book").href = "booking.html?sketch=" + encodeURIComponent(file);
+    $("#modal-book").href = "booking/?sketch=" + encodeURIComponent(file);
     if (!modal.open) modal.showModal();
 }
 
