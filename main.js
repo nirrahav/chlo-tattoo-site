@@ -28,17 +28,22 @@ function updateHeaderHeight() {
 updateHeaderHeight();
 new ResizeObserver(updateHeaderHeight).observe(header);
 
-// Let the browser scroll to the anchor before cleaning the homepage URL.
-function cleanHomeUrl() {
-    const { pathname, search, href } = window.location;
-    const home = pathname.replace(/\/index\.html$/, "/") + search;
-    if (href.includes("#") || pathname.endsWith("/index.html")) {
-        history.replaceState(history.state, "", home);
+// Keep direct section links working without waiting for all images to load.
+function navigateHome(hash) {
+    const section = hash && document.getElementById(hash.slice(1));
+    if (hash && !section) return;
+
+    if (location.protocol !== "file:" && (location.hash || location.pathname.endsWith("/index.html"))) {
+        history.replaceState(history.state, "", location.pathname.replace(/index\.html$/, "") + location.search);
+    }
+    if (section) {
+        section.setAttribute("tabindex", "-1");
+        section.focus({ preventScroll: true });
+        section.scrollIntoView();
     }
 }
 
-window.addEventListener("hashchange", cleanHomeUrl);
-window.addEventListener("load", () => requestAnimationFrame(cleanHomeUrl));
+window.addEventListener("hashchange", () => navigateHome(location.hash));
 
 // Mobile navigation
 const menuButton = $("#menu");
@@ -56,7 +61,17 @@ menuButton.addEventListener("click", () => setMenu(!navigation.classList.contain
 
 document.addEventListener("click", event => {
     if (!forms.contains(event.target)) forms.open = false;
-    if (event.target.closest("a") || !event.target.closest("header")) setMenu(false);
+    const link = event.target.closest("a");
+    if (link || !event.target.closest("header")) setMenu(false);
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const href = link.getAttribute("href");
+    if (!href?.startsWith("#")) return;
+    if (href !== "#" && !document.getElementById(href.slice(1))) return;
+    event.preventDefault();
+    if (href === "#") window.scrollTo(0, 0);
+    else navigateHome(href);
 });
 
 forms.addEventListener("focusout", event => {
@@ -316,3 +331,6 @@ async function createComparison(item, index) {
 
 const showHealingComparisons = false;
 if (showHealingComparisons) galleries[0].forEach(createComparison);
+
+// Scroll after the galleries have been built.
+navigateHome(location.hash);
