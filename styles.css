@@ -870,3 +870,35 @@ footer span {
     box-shadow: 0 1px 0 rgb(66 41 31 / 9%);
 }
 .home main section[id] { scroll-margin-top: var(--header-height, 90px); }
+
+.header-actions, .instagram-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+.instagram-button {
+    justify-content: center;
+    min-height: 44px;
+    padding: 9px 18px;
+    border-radius: 50px;
+    background: var(--light-peach);
+    border: 1px solid var(--accent);
+    color: var(--hover);
+    font-weight: bold;
+}
+.instagram-button:is(:hover, :focus-visible) {
+    background: var(--secondary);
+}
+@media (max-width: 760px) {
+    .header-actions { margin-inline-start: auto; }
+    .header-actions span { display: none; }
+    .header-actions .instagram-button { width: 44px; padding: 0; }
+    .header-actions .pill { padding-inline: 13px; }
+    #work .instagram-button { white-space: normal; }
+}
+@media (max-width: 360px) {
+    .home > header { gap: 5px; padding-inline: 3%; }
+    .home > header .logo { font-size: 32px; }
+    .header-actions { gap: 6px; }
+}
